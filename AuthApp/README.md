@@ -1,56 +1,98 @@
-# Welcome to your Expo app 👋
+# 🔐 React Native Authentication App (Expo Router)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A clean, modular, and type-safe mobile authentication application built with **React Native**, **Expo Router**, **TypeScript**, and **AsyncStorage**. It demonstrates local user registration, credential verification, persistent login sessions, and protected route navigation where bottom tabs remain hidden until the user logs in.
 
-## Get started
+---
 
-1. Install dependencies
+## ✨ Features
 
-   ```bash
-   npm install
-   ```
+### Core Authentication Flow
+- **User Registration (`Signup`):** Validates full name, email format (Regex), password strength (minimum 6 characters), and password confirmation before saving credentials locally.
+- **User Login (`Login`):** Verifies entered credentials against stored user records and establishes a persistent session.
+- **Protected Navigation (`(tabs)`):** Uses an Expo Router layout guard (`<Redirect />`) to block unauthorized access and completely hide bottom tabs for unauthenticated users.
+- **User Dashboard (`Home` & `Profile`):** Displays personalized user details (`Full Name` & `Email`) and provides a secure logout flow.
 
-2. Start the app
+### Bonus & UX Enhancements
+- 👁️ **Show / Hide Password:** Toggle password visibility on both Signup and Login forms.
+- ⏳ **Loading Indicators:** Visual feedback during registration and authentication checks.
+- 💾 **Remember Login (Session Persistence):** Keeps users logged in across app restarts using `AsyncStorage`.
+- ⚠️ **Logout Confirmation Alert:** Prompts for user confirmation before clearing the session (`AsyncStorage.removeItem()`).
 
-   ```bash
-   npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+## 🛠️ Tech Stack
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- **Framework:** React Native (Expo SDK)
+- **Routing:** Expo Router (File-based navigation)
+- **Language:** TypeScript
+- **Local Storage:** `@react-native-async-storage/async-storage`
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## 📂 Project Structure
 
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+AuthApp/
+├── app/
+│   ├── _layout.tsx             # Root Stack Navigator & Theme Provider
+│   ├── login.tsx               # Public Login Screen
+│   ├── signup.tsx              # Public Signup Screen
+│   └── (tabs)/                 # Protected Tab Group (Hidden until logged in)
+│       ├── _layout.tsx         # Auth Guard (Redirects to /login if unauthenticated)
+│       ├── home.tsx            # Protected Home Screen with Logout
+│       └── explore.tsx         # User Profile Screen
+├── components/
+│   └── app-tabs.tsx            # Bottom Tab Navigation Configuration
+├── types/
+│   └── auth.ts                 # TypeScript Interfaces
+└── utils/
+    └── storage.ts              # AsyncStorage Helper Functions (setItem, getItem, removeItem)
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+---
 
-### Other setup steps
+## 🚀 Getting Started
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### 1. Clone the Repository
+```bash
+git clone <your-repository-url>
+cd AuthApp
+```
 
-## Learn more
+### 2. Install Dependencies
+```bash
+npm install
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+### 3. Start the Development Server
+```bash
+npx expo start
+```
+Scan the QR code with the **Expo Go** app on Android/iOS, or press `a` / `i` to run on an emulator.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+---
 
-## Join the community
+## 🔄 Application Flow
 
-Join our community of developers creating universal apps.
+```text
+  [Signup Screen] ──(Valid Registration)──> [Login Screen]
+                                                  │
+                                        (Verify Credentials)
+                                            ┌─────┴─────┐
+                                         Matched    Not Matched
+                                            │           │
+                                            ▼           ▼
+                                     [Protected Tabs] [Error Alert]
+                                      (Home / Profile)
+                                            │
+                                    (Logout Confirmed)
+                                            │
+                                            ▼
+                                      [Login Screen]
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+---
+
+## ⚠️ Security Disclaimer
+
+This project uses `@react-native-async-storage/async-storage` for educational and assignment demonstration purposes. In production applications, credentials should be validated via a secure backend API and tokens stored using encrypted storage such as `expo-secure-store`.
